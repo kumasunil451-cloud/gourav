@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Special Request</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font for Brush Script Effect (400 and 700 weights for bold) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Custom styles for the romantic floating effects and animations */
+      :root {
+        /* Light off-white background as requested */
+        --light-pink: #fcf7f7;
+        --dark-pink: #f472b6; /* Tailwind Pink 400 */
+      }
+
+      body {
+        background-color: var(--light-pink);
+        font-family: "Inter", sans-serif;
+        overflow: hidden; /* Hide scrollbars due to floating elements */
+        height: 100vh;
+      }
+
+      /* --- Floating Particle Animation --- */
+
+      .floating-particle {
+        position: fixed;
+        pointer-events: none;
+        user-select: none;
+        animation-duration: 15s;
+        animation-iteration-count: infinite;
+        opacity: 0.8;
+        will-change: transform, opacity;
+      }
+
+      @keyframes float-up {
+        0% {
+          transform: translateY(100vh) scale(0.5);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* --- Letter Card Styling (Made smaller) --- */
+
+      #card-container {
+        position: fixed;
+        bottom: -300px; /* Start below the viewport */
+        left: 50%;
+        transform: translateX(-50%);
+        transition: bottom 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bounce effect */
+        z-index: 20;
+        cursor: pointer;
+      }
+
+      #card-container.popped-up {
+        bottom: 5vh;
+      }
+
+      #letter-card {
+        width: 200px;
+        height: 150px;
+        background-color: #ffffff;
+        border: 2px solid var(--dark-pink);
+        box-shadow: 0 10px 30px rgba(244, 114, 182, 0.5);
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        transition: transform 0.5s, box-shadow 0.3s;
+      }
+
+      #letter-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(244, 114, 182, 0.7);
+      }
+
+      /* --- Open Letter Modal Styling --- */
+
+      #open-letter-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.8s ease-in-out;
+        z-index: 30;
+      }
+
+      #open-letter-modal.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      #letter-content {
+        width: 90%;
+        max-width: 500px;
+        padding: 2.5rem 1.5rem;
+
+        /* Paper look: soft cream color and subtle shadow */
+        background-color: #fff8f0;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        border-radius: 0.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+        text-align: center;
+        /* Start small and scale up */
+        transform: scale(0.1);
+        transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+
+      #open-letter-modal.visible #letter-content {
+        transform: scale(1);
+      }
+
+      #message-text {
+        font-family: "Dancing Script", cursive;
+        /* Using font-weight 700 from the link for "Bold" script */
+        font-weight: 700;
+        font-size: clamp(2rem, 8vw, 3.5rem);
+        color: var(--dark-pink);
+        line-height: 1.2;
+        margin: 0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .signature-text {
+        font-family: "Dancing Script", cursive;
+        /* Using font-weight 700 for the signature */
+        font-weight: 700;
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+        color: #888; /* Slightly darker gray for contrast */
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body class="p-4">
+    <!-- 1. The main letter card that pops up from the bottom (Now smaller) -->
+    <div id="card-container">
+      <div
+        id="letter-card"
+        class="rounded-xl shadow-lg hover:shadow-xl transition duration-300"
+      >
+        <svg
+          class="w-8 h-8 text-pink-500 mb-1"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+          ></path>
+          <path
+            d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+          ></path>
+        </svg>
+        <p class="text-lg font-semibold text-pink-600">Open Me</p>
+        <p class="text-xs text-gray-500">(Tap/Click)</p>
+      </div>
+    </div>
+
+    <!-- 2. The full-screen modal with the paper-like content -->
+    <div id="open-letter-modal">
+      <div id="letter-content">
+        <h1 id="message-text">Please Accept my request My Madamji 🦋</h1>
+
+        <!-- Signature added here -->
+        <p class="signature-text">from your 🐌</p>
+
+        <p class="mt-4 text-xs text-gray-500">
+          Awaiting your response with a floating heart.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const cardContainer = document.getElementById("card-container");
+      const letterCard = document.getElementById("letter-card");
+      const openLetterModal = document.getElementById("open-letter-modal");
+      const messageText = document.getElementById("message-text");
+
+      // --- Core Functions ---
+
+      /**
+       * 1. Generates and adds a single floating element (butterfly or heart) to the body.
+       */
+      function createFloatingParticle() {
+        const particle = document.createElement("div");
+        particle.className = "floating-particle";
+
+        // Randomly choose between a butterfly (🦋) or a red heart (❤️)
+        const symbol = Math.random() < 0.5 ? "🦋" : "❤️";
+        particle.innerHTML = symbol;
+
+        // Set random initial position (X-axis)
+        particle.style.left = `${Math.random() * 100}vw`;
+
+        // Set random size (50% to 150%)
+        const size = Math.random() * 1 + 0.5;
+        particle.style.fontSize = `${size}rem`;
+
+        // Set random animation duration and delay for staggered effect
+        particle.style.animationDuration = `${10 + Math.random() * 10}s`;
+        particle.style.animationDelay = `-${Math.random() * 20}s`;
+        particle.style.animationName = "float-up";
+
+        document.body.appendChild(particle);
+
+        // Clean up the particle once it's done floating up
+        setTimeout(() => {
+          particle.remove();
+        }, (10 + Math.random() * 10) * 1000); // Duration matches CSS animation
+
+        return particle;
+      }
+
+      /**
+       * 2. Initializes the particle system.
+       */
+      function startParticleSystem() {
+        const numParticles = 30; // Number of floating elements
+        for (let i = 0; i < numParticles; i++) {
+          // Create particles initially
+          createFloatingParticle();
+        }
+
+        // Continuously create new particles every 1-3 seconds
+        setInterval(() => {
+          createFloatingParticle();
+        }, 1000 + Math.random() * 2000);
+      }
+
+      /**
+       * 3. Handles the card opening animation.
+       */
+      function openLetter() {
+        if (openLetterModal.classList.contains("visible")) return; // Already open
+
+        // Hide the closed card
+        cardContainer.style.display = "none";
+
+        // Show the modal with the smooth transition
+        openLetterModal.classList.add("visible");
+      }
+
+      // --- Event Handlers & Initialization ---
+
+      window.onload = () => {
+        // Start the floating background effect
+        startParticleSystem();
+
+        // 1. Pop up the letter card from the bottom after a slight delay
+        setTimeout(() => {
+          cardContainer.classList.add("popped-up");
+        }, 500);
+
+        // 2. Set up the click/tap listener to open the letter
+        letterCard.addEventListener("click", openLetter);
+      };
+    </script>
+  </body>
+</html>
